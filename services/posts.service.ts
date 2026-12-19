@@ -1,8 +1,8 @@
 import * as posts from '../repositories/posts.repository.ts'
-import type { PostData } from '../types/post.ts'
+import type { PostData, PostFilters } from '../types/post.ts'
 
-export function listPosts() {
-  return posts.listPosts()
+export function listPosts(filters: PostFilters) {
+  return posts.listPosts(filters)
 }
 
 export function getPost(id: number) {

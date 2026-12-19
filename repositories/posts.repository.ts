@@ -1,6 +1,6 @@
 import { DatabaseError } from 'pg'
 import { pool } from '../db/pool.ts'
-import type { Post, PostData } from '../types/post.ts'
+import type { Post, PostData, PostFilters } from '../types/post.ts'
 
 type PostRow = {
   id: number
@@ -30,12 +30,34 @@ const selectPosts = `
   JOIN users u ON u.id = p.author_id
   LEFT JOIN comments c ON c.post_id = p.id`
 
-export async function listPosts() {
+const sortOptions = {
+  new: 'p.created_at DESC, p.id DESC',
+  old: 'p.created_at ASC, p.id ASC',
+  title: 'p.title ASC, p.id ASC'
+}
+
+export async function listPosts(filters: PostFilters) {
+  const { authorId, q, sort, page, limit } = filters
+  const conditions: string[] = []
+  const values: (string | number)[] = [limit, (page - 1) * limit]
+
+  if (authorId !== undefined) {
+    values.push(authorId)
+    conditions.push(`p.author_id = $${values.length}::bigint`)
+  }
+  if (q) {
+    values.push(q)
+    conditions.push(`strpos(lower(p.title), lower($${values.length})) > 0`)
+  }
+
+  const where = conditions.length ? 'WHERE ' + conditions.join(' AND ') : ''
   const result = await pool.query<PostRow>(
     `${selectPosts}
+     ${where}
      GROUP BY p.id, u.id
-     ORDER BY p.created_at DESC, p.id DESC
-     LIMIT 10`
+     ORDER BY ${sortOptions[sort]}
+     LIMIT $1 OFFSET $2`,
+    values
   )
   return result.rows.map(postFromRow)
 }

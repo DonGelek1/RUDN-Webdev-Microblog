@@ -12,3 +12,11 @@ export type Post = PostData & {
   commentsCount: number
   createdAt: string
 }
+
+export type PostFilters = {
+  authorId?: number
+  q: string
+  sort: 'new' | 'old' | 'title'
+  page: number
+  limit: number
+}
