@@ -1,0 +1,19 @@
+{
+  "name": "rudn-webdev-microblog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file=.env --watch index.ts"
+  },
+  "dependencies": {
+    "express": "5.2.1",
+    "pg": "^8.15.4"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "22.13.10",
+    "@types/pg": "^8.15.0",
+    "typescript": "5.9.3"
+  }
+}
