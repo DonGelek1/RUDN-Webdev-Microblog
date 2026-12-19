@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node --env-file=.env --watch index.ts"
+    "dev": "node --env-file=.env --watch index.ts",
+    "db:reset": "node --env-file=.env db/reset.ts"
   },
   "dependencies": {
     "express": "5.2.1",
