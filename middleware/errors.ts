@@ -9,7 +9,8 @@ export function handleError(error: unknown, _req: Request, res: Response, next: 
     next(error)
     return
   }
-  if (error instanceof SyntaxError || error instanceof URIError) {
+  if (error instanceof Error && 'status' in error &&
+      (error.status === 400 || error.status === 413 || error.status === 415)) {
     res.status(400).json({ error: 'Некорректный запрос' })
     return
   }

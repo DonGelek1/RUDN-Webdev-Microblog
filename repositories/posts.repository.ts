@@ -98,6 +98,9 @@ export async function deletePost(id: number) {
 }
 
 export async function postExists(id: number) {
-  const result = await pool.query('SELECT id FROM posts WHERE id = $1::bigint', [id])
+  const result = await pool.query<{ id: number }>(
+    'SELECT id FROM posts WHERE id = $1::bigint',
+    [id]
+  )
   return result.rowCount === 1
 }

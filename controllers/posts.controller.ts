@@ -6,7 +6,8 @@ export async function listPosts(req: Request, res: Response) {
   const authorId = positiveInt(req.query.authorId)
   const page = positiveInt(req.query.page ?? '1')
   const limit = positiveInt(req.query.limit ?? '10')
-  const sort = req.query.sort ?? 'new'
+  const sortValue = req.query.sort ?? 'new'
+  const sort = typeof sortValue === 'string' ? sortValue.trim() : ''
   const q = req.query.q ?? ''
 
   if (req.query.authorId !== undefined && authorId === undefined) {
